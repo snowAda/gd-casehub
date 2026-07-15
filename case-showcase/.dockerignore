@@ -1,0 +1,9 @@
+**/node_modules
+frontend/dist
+backend/database.db
+backend/.env
+frontend/.env
+.git
+.gitignore
+*.md
+data

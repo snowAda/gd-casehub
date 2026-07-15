@@ -1,0 +1,20 @@
+services:
+  case-showcase:
+    build: .
+    image: case-showcase:latest
+    ports:
+      - "${HOST_PORT:-8080}:80"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      UPLOAD_PATH: /data/uploads
+      UPLOAD_URL_PREFIX: /videos
+      COVER_URL_PREFIX: /img
+      MEDIA_BASE_URL: ""
+      ENABLE_STATIC_SERVE: "false"
+      DATABASE_PATH: /data/db/database.db
+    volumes:
+      # 视频/封面文件映射到宿主机目录
+      - ${HOST_UPLOAD_PATH:-./data/uploads}:/data/uploads
+      # SQLite 数据库持久化（可选但建议保留）
+      - ${HOST_DB_PATH:-./data/db}:/data/db
+    restart: unless-stopped
